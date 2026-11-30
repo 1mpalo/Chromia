@@ -34,6 +34,7 @@ import androidx.media3.common.PlaybackException
 fun rememberChromiaPlayer(
     uri: Uri,
     gradingSettings: SettingsState,
+    previewSplit: Float = -1.0f,
     onVideoMetadataLoaded: (VideoMetadata) -> Unit
 ) : ExoPlayer {
 
@@ -51,6 +52,10 @@ fun rememberChromiaPlayer(
     SideEffect{
         settingsHolder.update(
             gradingSettings.toGradingSettings()
+        )
+
+        settingsHolder.updatePreviewSplit(
+            previewSplit
         )
     }
 

@@ -20,6 +20,8 @@ uniform vec2 uRedCurvePoint;
 uniform vec2 uBlueCurvePoint;
 uniform vec2 uGreenCurvePoint;
 
+uniform float uCompareSplit;
+
 out vec4 fragColor;
 
 
@@ -64,6 +66,11 @@ void main() {
             vec3(1.0)
         )
     );
+
+    if(vTexCoord.x < uCompareSplit) {
+        fragColor = sourceColor;
+        return;
+    }
 
     if (
         whiteBalanceIsNeutral &&

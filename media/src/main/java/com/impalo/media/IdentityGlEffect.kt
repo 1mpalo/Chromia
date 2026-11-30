@@ -189,6 +189,11 @@ private class IdentityShaderProgram(
                 floatArrayOf(bluePoint.x, bluePoint.y)
             )
 
+            glProgram.setFloatUniform(
+                "uCompareSplit",
+                settings.previewSplit()
+            )
+
             glProgram.bindAttributesAndUniforms()
 
             GLES20.glDrawArrays(

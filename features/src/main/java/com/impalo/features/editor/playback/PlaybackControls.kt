@@ -36,7 +36,9 @@ import java.util.Locale
 @Composable
 fun BoxScope.PlaybackControls(
     player: Player,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    isFullscreen: Boolean,
+    onFullscreenClicked: () -> Unit,
 ) {
 
     val playPauseState = rememberPlayPauseButtonState(player)
@@ -98,6 +100,22 @@ fun BoxScope.PlaybackControls(
             },
             color = MaterialTheme.colorScheme.onBackground
         )
+
+        IconButton(onClick = onFullscreenClicked) {
+            Icon(
+                modifier = Modifier.size(24.dp),
+                painter = painterResource(
+                    if (isFullscreen) R.drawable.fullscreen_exit_ic
+                    else R.drawable.fullscreen_ic
+                ),
+                contentDescription = if (isFullscreen) {
+                    "Выйти из полноэкранного режима"
+                } else {
+                    "На весь экран"
+                },
+                tint = MaterialTheme.colorScheme.onBackground,
+            )
+        }
     }
 }
 

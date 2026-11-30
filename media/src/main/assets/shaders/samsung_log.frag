@@ -19,6 +19,8 @@ uniform vec2 uRedCurvePoint;
 uniform vec2 uBlueCurvePoint;
 uniform vec2 uGreenCurvePoint;
 
+uniform float uCompareSplit;
+
 out vec4 fragColor;
 
 const mat3 BT2020_TO_BT709 = mat3(
@@ -58,25 +60,28 @@ vec3 applyCurves(vec3 encodedRgb);
 void main() {
     vec4 sourceColor = texture(uTexSampler, vTexCoord);
     vec3 linear2020 = decodeSamsungLog(sourceColor.rgb);
+    bool showBefore = vTexCoord.x < uCompareSplit;
 
-    linear2020 = applyWhiteBalance(linear2020);
-    linear2020 *= exp2(uExposure);
-    linear2020 = applyContrast(linear2020, exp2(uContrast / 100.0));
+    if(!showBefore){
+        linear2020 = applyWhiteBalance(linear2020);
+        linear2020 *= exp2(uExposure);
+        linear2020 = applyContrast(linear2020, exp2(uContrast / 100.0));
 
-    float highlightsEv = clamp(uHighlights / 100.0, -1.0, 1.0);
-    float shadowsEv = clamp(uShadows / 100.0, -1.0, 1.0);
-    linear2020 = applyHighlights(linear2020, highlightsEv);
-    linear2020 = applyShadows(linear2020, shadowsEv);
+        float highlightsEv = clamp(uHighlights / 100.0, -1.0, 1.0);
+        float shadowsEv = clamp(uShadows / 100.0, -1.0, 1.0);
+        linear2020 = applyHighlights(linear2020, highlightsEv);
+        linear2020 = applyShadows(linear2020, shadowsEv);
 
-    float whitesAmount = clamp(uWhites / 100.0, -1.0, 1.0);
-    float blacksAmount = clamp(uBlacks / 100.0, -1.0, 1.0);
-    linear2020 = applyWhites(linear2020, whitesAmount);
-    linear2020 = applyBlacks(linear2020, blacksAmount);
+        float whitesAmount = clamp(uWhites / 100.0, -1.0, 1.0);
+        float blacksAmount = clamp(uBlacks / 100.0, -1.0, 1.0);
+        linear2020 = applyWhites(linear2020, whitesAmount);
+        linear2020 = applyBlacks(linear2020, blacksAmount);
 
-    float vibranceAmount = clamp(uVibrance / 100.0, -1.0, 1.0);
-    float saturationAmount = clamp(uSaturation / 100.0, 0.0, 2.0);
-    linear2020 = applyVibrance(linear2020, vibranceAmount);
-    linear2020 = applySaturation(linear2020, saturationAmount);
+        float vibranceAmount = clamp(uVibrance / 100.0, -1.0, 1.0);
+        float saturationAmount = clamp(uSaturation / 100.0, 0.0, 2.0);
+        linear2020 = applyVibrance(linear2020, vibranceAmount);
+        linear2020 = applySaturation(linear2020, saturationAmount);
+    }
 
     vec3 positive2020 = max(linear2020, vec3(0.0));
     float luminance = getLuminance2020(positive2020);
@@ -86,7 +91,7 @@ void main() {
     vec3 encoded709 = encodeBt709(linear709);
 
     fragColor = vec4(
-        applyCurves(clamp(encoded709, 0.0, 1.0)),
+        showBefore ? encoded709 : applyCurves(clamp(encoded709, 0.0, 1.0)),
         sourceColor.a
     );
 }
