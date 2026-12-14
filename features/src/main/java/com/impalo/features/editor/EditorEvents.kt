@@ -32,4 +32,9 @@ sealed interface EditorEvents {
 
     data object OnSliderValueChangeFinished : EditorEvents
     data object OnCurveValueChangeFinished: EditorEvents
+
+    data class OnLutSelected(
+        val lutId: String?
+    ) : EditorEvents
+
 }

@@ -22,6 +22,8 @@ import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
+
+// TODO: отставание фактического разделителя от ui элемента
 @Composable
 fun CompareDivider(
     splitPosition: Float,

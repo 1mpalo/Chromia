@@ -16,7 +16,9 @@ data class SettingsState (
     val tint: Float = 0f,
     val saturation: Float = 100f,
     val vibrance: Float = 0f,
-    val curves: Map<CurveChannel, List<CurvePoint>> = defaultCurves()
+    val curves: Map<CurveChannel, List<CurvePoint>> = defaultCurves(),
+    val lutId: String? = null,
+    val lutStrength: Float = 1f,
 ) {
     fun valueFor(tool: Tool): Float = when (tool) {
         Tool.EXPOSURE -> exposure
@@ -44,7 +46,9 @@ data class SettingsState (
         tint = tint,
         saturation = saturation,
         vibrance = vibrance,
-        curves = curves
+        curves = curves,
+        lutId = lutId,
+        lutStrength = lutStrength
     )
 }
 
@@ -59,5 +63,7 @@ fun GradingSettings.toSettingsState() : SettingsState = SettingsState(
     tint = tint,
     saturation = saturation,
     vibrance = vibrance,
-    curves = curves
+    curves = curves,
+    lutId = lutId,
+    lutStrength = lutStrength
 )

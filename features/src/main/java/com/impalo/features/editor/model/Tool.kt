@@ -1,5 +1,6 @@
 package com.impalo.features.editor.model
 
+import com.impalo.media.BuiltInLut
 import com.impalo.media.CurveChannel
 
 enum class Tool(
@@ -118,6 +119,29 @@ enum class Tool(
             CurveChannel.B
         )
     ),
+    NONE(
+        title = "None",
+        category = Category.LUT,
+        control = ControlSpec.LutPicker(
+            null
+        )
+    ),
+    SWAP_R_B(
+        title = "R/B",
+        category = Category.LUT,
+        control = ControlSpec.LutPicker(
+            lutId = BuiltInLut.SWAP_RED_AND_BLUE_ID
+        )
+    ),
+    LUT_STRENGTH(
+        title = "Strength",
+        category = Category.LUT,
+        control = ControlSpec.Slider(
+            range = 0f..100f,
+            defaultValue = 0f,
+            suffix = "%"
+        )
+    )
 }
 
 sealed interface ControlSpec {
@@ -130,5 +154,5 @@ sealed interface ControlSpec {
     ) : ControlSpec
 
     data class Curve (val channel: CurveChannel): ControlSpec
-    data object LutPicker: ControlSpec
+    data class LutPicker(val lutId: String?): ControlSpec
 }

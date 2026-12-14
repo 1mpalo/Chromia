@@ -45,9 +45,11 @@ fun rememberChromiaPlayer(
     val sdrEffect = remember(settingsHolder) {
         IdentityGlEffect(settingsHolder)
     }
+
     val samsungLogEffect = remember(settingsHolder) {
         IdentityGlEffect(settingsHolder, samsungLog = true)
     }
+
 
     SideEffect{
         settingsHolder.update(
@@ -81,6 +83,10 @@ fun rememberChromiaPlayer(
 
                     exoPlayer.setVideoEffects(listOf(effect))
                     currentOnVideoMetadataLoaded(metadata)
+                }
+
+                override fun onPlayerError(error: PlaybackException) {
+                    Log.e("ChromiaPlayback", error.errorCodeName, error)
                 }
             })
         }

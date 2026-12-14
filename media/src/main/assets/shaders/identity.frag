@@ -19,6 +19,8 @@ uniform vec2 uRgbCurvePoint;
 uniform vec2 uRedCurvePoint;
 uniform vec2 uBlueCurvePoint;
 uniform vec2 uGreenCurvePoint;
+uniform highp sampler3D uLut;
+uniform float uLutStrength;
 
 uniform float uCompareSplit;
 
@@ -41,6 +43,7 @@ const mat3 BRADFORD_LMS_TO_RGB = transpose(
     )
 );
 
+
 float decodeSdrChannel(float encoded);
 vec3 decodeSdr(vec3 encodedRgb);
 float encodeSdrChannel(float linearValue);
@@ -56,6 +59,7 @@ vec3 applySaturation(vec3 linearRgb, float saturationAmount);
 vec3 applyVibrance(vec3 linearRgb, float vibranceAmount);
 float applyCurve(float value, vec2 point);
 vec3 applyCurves(vec3 encodedRgb);
+vec3 applyLut(vec3 rgb);
 
 void main() {
     vec4 sourceColor = texture(uTexSampler, vTexCoord);
@@ -83,7 +87,8 @@ void main() {
         uWhites == 0.0 &&
         uBlacks == 0.0
     ) {
-        fragColor = vec4(applyCurves(sourceColor.rgb), sourceColor.a);
+        vec3 curved = applyCurves(sourceColor.rgb);
+        fragColor = vec4(applyLut(curved), sourceColor.a);
         return;
     }
 
@@ -127,10 +132,8 @@ void main() {
         max(linearRgb, vec3(0.0))
     );
 
-    fragColor = vec4(
-        applyCurves(clamp(encodedRgb, 0.0, 1.0)),
-        sourceColor.a
-    );
+    vec3 curved = applyCurves(clamp(encodedRgb, 0.0, 1.0));
+    fragColor = vec4(applyLut(curved), sourceColor.a);
 }
 
 float decodeSdrChannel(float encoded) {
@@ -368,4 +371,17 @@ vec3 applyCurves(vec3 encodedRgb) {
             applyCurve(afterRgb.g, uGreenCurvePoint),
             applyCurve(afterRgb.b, uBlueCurvePoint)
     );
+}
+
+vec3 applyLut(vec3 rgb) {
+    if (uLutStrength <= 0.0) {
+        return rgb;
+    }
+
+    float size = float(textureSize(uLut, 0).x);
+    vec3 inputColor = clamp(rgb, 0.0, 1.0);
+    vec3 uvw = (inputColor * (size - 1.0) + 0.5) / size;
+
+    vec3 mapped = texture(uLut, uvw).rgb;
+    return mix(rgb, mapped, uLutStrength);
 }

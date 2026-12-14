@@ -55,7 +55,6 @@ class EditorViewModel (
             val savedProject = projectsRepository.getProject(projectId) ?: return@launch
             _settings.value = savedProject.grading.toSettingsState()
             _project.value = savedProject
-
         }
     }
 
@@ -83,6 +82,12 @@ class EditorViewModel (
 
             is EditorEvents.OnSliderValueChangeFinished -> { onSavedProject() }
             is EditorEvents.OnCurveValueChangeFinished -> { onSavedProject() }
+
+            is EditorEvents.OnLutSelected -> {
+                _settings.update { state ->
+                    state.copy(lutId = event.lutId)
+                }
+            }
         }
     }
 
@@ -118,8 +123,6 @@ class EditorViewModel (
             slider.range.endInclusive
         )
 
-        Log.d("value", "$value")
-
         _settings.update { state ->
             when (tool) {
                 Tool.EXPOSURE ->
@@ -151,6 +154,9 @@ class EditorViewModel (
 
                 Tool.VIBRANCE ->
                     state.copy(vibrance = value)
+
+                Tool.LUT_STRENGTH ->
+                    state.copy(lutStrength = value)
 
                 else -> { state }
             }

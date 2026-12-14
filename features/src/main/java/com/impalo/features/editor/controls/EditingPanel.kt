@@ -1,5 +1,6 @@
 package com.impalo.features.editor.controls
 
+import android.net.Uri
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
@@ -28,11 +29,14 @@ fun EditingPanel(
     onCurvePointMoved: (channel: CurveChannel, index: Int, value: CurvePoint) -> Unit,
     onDragEnd: () -> Unit,
     onCurveDragEnd: () -> Unit,
+    onLutSelected: (lutId: String?) -> Unit,
     settings: SettingsState,
+    projectId: String,
+    uri: Uri
 ) {
 
     var selectedCategory by remember { mutableStateOf(Category.LIGHT) }
-    val tools = toolsFor(selectedCategory)
+
 
     Column(
         modifier = modifier
@@ -53,17 +57,16 @@ fun EditingPanel(
         Spacer(modifier = Modifier.height(12.dp))
 
         ToolsList(
-            tools = tools,
+            category = selectedCategory,
             onSliderValueChange = onSliderValueChange,
             onCurvePointMoved = onCurvePointMoved,
             settings = settings,
             onDragEnd = onDragEnd,
-            onCurveDragEnd = onCurveDragEnd
+            onCurveDragEnd = onCurveDragEnd,
+            projectId = projectId,
+            uri = uri,
+            onLutSelected = onLutSelected
         )
     }
 }
 
-private fun toolsFor(selectedCategory: Category): List<Tool> =
-    Tool.entries.filter { tool ->
-        tool.category == selectedCategory
-    }

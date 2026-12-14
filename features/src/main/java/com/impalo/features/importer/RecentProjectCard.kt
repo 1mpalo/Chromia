@@ -54,7 +54,7 @@ fun RecentProjectCard(
             key2 = project.videoUri
         ) {
             value = null
-            value = loadProjectThumbnail(context, project)
+            value = loadProjectThumbnail(context, project.id, project.videoUri)
         }
 
         Row(

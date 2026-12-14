@@ -40,6 +40,7 @@ import com.impalo.features.editor.model.SettingsState
 import com.impalo.features.editor.model.UiEffect
 import com.impalo.features.editor.playback.rememberChromiaPlayer
 import com.impalo.features.editor.playback.toVideoInfoLine
+import com.impalo.features.projects.SavedProject
 import com.impalo.media.VideoExporter
 import com.impalo.media.VideoMetadata
 import kotlinx.coroutines.flow.Flow
@@ -52,7 +53,8 @@ fun EditorScreen(
     settings: SettingsState,
     videoMetadata: VideoMetadata?,
     effectFlow: Flow<UiEffect>,
-    exportState: ExportState
+    exportState: ExportState,
+    projectId: String
 ) {
     var isFullscreen by remember { mutableStateOf(false) }
     var splitPosition by remember { mutableFloatStateOf(0.5f) }
@@ -179,7 +181,10 @@ fun EditorScreen(
                     },
                     settings = settings,
                     onDragEnd = { onEvent(EditorEvents.OnSliderValueChangeFinished) },
-                    onCurveDragEnd = { onEvent(EditorEvents.OnCurveValueChangeFinished) }
+                    onCurveDragEnd = { onEvent(EditorEvents.OnCurveValueChangeFinished) },
+                    onLutSelected = { onEvent(EditorEvents.OnLutSelected(it)) },
+                    projectId = projectId,
+                    uri = uri
                 )
 
 

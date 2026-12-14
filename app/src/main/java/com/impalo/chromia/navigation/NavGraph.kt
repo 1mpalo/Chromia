@@ -105,14 +105,15 @@ fun NavGraph() {
                 val exportState by viewModel.exportState.collectAsStateWithLifecycle()
                 val videoMetadata by viewModel.videMetadata.collectAsStateWithLifecycle()
 
-                project?.videoUri?.let {
+                project?.let {
                     EditorScreen(
-                        uri = it.toUri(), // TODO не делай так
+                        uri = it.videoUri.toUri(), // TODO не делай так
                         onEvent = viewModel::onEvent,
                         settings = settings,
                         exportState = exportState,
                         videoMetadata = videoMetadata,
-                        effectFlow = viewModel.effectFlow
+                        effectFlow = viewModel.effectFlow,
+                        projectId = it.id
                     )
                 }
             }

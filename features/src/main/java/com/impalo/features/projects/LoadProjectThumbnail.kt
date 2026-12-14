@@ -12,10 +12,11 @@ import java.io.IOException
 
 suspend fun loadProjectThumbnail(
     context: Context,
-    project: SavedProject
+    projectId: String,
+    videoUri: String,
 ): Bitmap? = withContext(Dispatchers.IO) {
     val directory = File(context.cacheDir, "project_thumbnails")
-    val cachedFile = File(directory, "${project.id}.jpg")
+    val cachedFile = File(directory, "${projectId}.jpg")
 
     if (cachedFile.isFile) {
         BitmapFactory.decodeFile(cachedFile.path)?.let { bitmap ->
@@ -25,12 +26,12 @@ suspend fun loadProjectThumbnail(
 
     val bitmap = try {
         MediaMetadataRetriever().use { retriever ->
-            retriever.setDataSource(context, Uri.parse(project.videoUri))
+            retriever.setDataSource(context, Uri.parse(videoUri))
             retriever.getScaledFrameAtTime(
                 0L,
                 MediaMetadataRetriever.OPTION_CLOSEST_SYNC,
-                320,
-                180
+                740,
+                360
             )
         }
     } catch (_: RuntimeException) {
