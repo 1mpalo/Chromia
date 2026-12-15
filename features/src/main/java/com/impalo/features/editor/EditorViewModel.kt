@@ -87,6 +87,8 @@ class EditorViewModel (
                 _settings.update { state ->
                     state.copy(lutId = event.lutId)
                 }
+
+                onSavedProject()
             }
         }
     }

@@ -37,7 +37,6 @@ fun EditingPanel(
 
     var selectedCategory by remember { mutableStateOf(Category.LIGHT) }
 
-
     Column(
         modifier = modifier
             .fillMaxHeight()

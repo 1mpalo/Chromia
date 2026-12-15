@@ -133,6 +133,27 @@ enum class Tool(
             lutId = BuiltInLut.SWAP_RED_AND_BLUE_ID
         )
     ),
+    WARM_FILM(
+        title = "Warm Film",
+        category = Category.LUT,
+        control = ControlSpec.LutPicker(
+            lutId = BuiltInLut.WARM_FILM_ID
+        )
+    ),
+    COOL_SHADOWS(
+        title = "Cool Shadows",
+        category = Category.LUT,
+        control = ControlSpec.LutPicker(
+            lutId = BuiltInLut.COOL_SHADOWS_ID
+        )
+    ),
+    SOFT_CONTRAST(
+        title = "Soft Contrast",
+        category = Category.LUT,
+        control = ControlSpec.LutPicker(
+            lutId = BuiltInLut.SOFT_CONTRAST_ID
+        )
+    ),
     LUT_STRENGTH(
         title = "Strength",
         category = Category.LUT,
