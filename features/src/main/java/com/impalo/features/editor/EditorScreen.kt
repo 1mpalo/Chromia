@@ -36,11 +36,11 @@ import com.impalo.features.editor.controls.EditorTopBar
 import com.impalo.features.editor.controls.ExportOverlay
 import com.impalo.features.editor.model.ExportState
 import com.impalo.features.editor.playback.PlaybackControls
-import com.impalo.features.editor.model.SettingsState
 import com.impalo.features.editor.model.UiEffect
 import com.impalo.features.editor.playback.rememberChromiaPlayer
 import com.impalo.features.editor.playback.toVideoInfoLine
 import com.impalo.features.projects.SavedProject
+import com.impalo.media.GradingSettings
 import com.impalo.media.VideoExporter
 import com.impalo.media.VideoMetadata
 import kotlinx.coroutines.flow.Flow
@@ -50,7 +50,7 @@ import kotlinx.coroutines.flow.Flow
 fun EditorScreen(
     uri: Uri,
     onEvent: (EditorEvents) -> Unit,
-    settings: SettingsState,
+    settings: GradingSettings,
     videoMetadata: VideoMetadata?,
     effectFlow: Flow<UiEffect>,
     exportState: ExportState,

@@ -20,7 +20,6 @@ import androidx.media3.common.Player
 import androidx.media3.common.util.Log
 import androidx.media3.common.util.UnstableApi
 import androidx.media3.exoplayer.ExoPlayer
-import com.impalo.features.editor.model.SettingsState
 import com.impalo.media.GradingSettings
 import com.impalo.media.GradingSettingsHolder
 import com.impalo.media.IdentityGlEffect
@@ -33,7 +32,7 @@ import androidx.media3.common.PlaybackException
 @Composable
 fun rememberChromiaPlayer(
     uri: Uri,
-    gradingSettings: SettingsState,
+    gradingSettings: GradingSettings,
     previewSplit: Float = -1.0f,
     onVideoMetadataLoaded: (VideoMetadata) -> Unit
 ) : ExoPlayer {
@@ -53,7 +52,7 @@ fun rememberChromiaPlayer(
 
     SideEffect{
         settingsHolder.update(
-            gradingSettings.toGradingSettings()
+            gradingSettings
         )
 
         settingsHolder.updatePreviewSplit(

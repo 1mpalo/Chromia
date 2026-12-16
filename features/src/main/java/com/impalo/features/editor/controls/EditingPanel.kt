@@ -17,10 +17,10 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.impalo.features.editor.EditorEvents
 import com.impalo.features.editor.model.Category
-import com.impalo.features.editor.model.SettingsState
 import com.impalo.features.editor.model.Tool
 import com.impalo.media.CurveChannel
 import com.impalo.media.CurvePoint
+import com.impalo.media.GradingSettings
 
 @Composable
 fun EditingPanel(
@@ -30,7 +30,7 @@ fun EditingPanel(
     onDragEnd: () -> Unit,
     onCurveDragEnd: () -> Unit,
     onLutSelected: (lutId: String?) -> Unit,
-    settings: SettingsState,
+    settings: GradingSettings,
     projectId: String,
     uri: Uri
 ) {

@@ -8,14 +8,13 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.impalo.features.editor.model.ControlSpec
 import com.impalo.features.editor.model.ExportState
-import com.impalo.features.editor.model.SettingsState
 import com.impalo.features.editor.model.Tool
 import com.impalo.features.editor.model.UiEffect
-import com.impalo.features.editor.model.toSettingsState
 import com.impalo.features.projects.ProjectsRepository
 import com.impalo.features.projects.SavedProject
 import com.impalo.media.CurveChannel
 import com.impalo.media.CurvePoint
+import com.impalo.media.GradingSettings
 import com.impalo.media.VideoExporter
 import com.impalo.media.VideoMetadata
 import kotlinx.coroutines.CancellationException
@@ -35,7 +34,7 @@ class EditorViewModel (
     private val _project = MutableStateFlow<SavedProject?>(null)
     val project = _project.asStateFlow()
 
-    private val _settings = MutableStateFlow<SettingsState>(SettingsState())
+    private val _settings = MutableStateFlow<GradingSettings>(GradingSettings())
     val settings = _settings.asStateFlow()
 
     private val _exportState = MutableStateFlow<ExportState>(ExportState.Idle)
@@ -53,7 +52,7 @@ class EditorViewModel (
     init {
         viewModelScope.launch {
             val savedProject = projectsRepository.getProject(projectId) ?: return@launch
-            _settings.value = savedProject.grading.toSettingsState()
+            _settings.value = savedProject.grading
             _project.value = savedProject
         }
     }
@@ -194,7 +193,7 @@ class EditorViewModel (
                 return
             }
 
-            val settingsSnapshot = _settings.value.toGradingSettings()
+            val settingsSnapshot = _settings.value
             val samsungLogSnapshot = metadata.supportsSamsungLogV1()
             _exportState.value = ExportState.Exporting(progress = null)
 
@@ -232,7 +231,7 @@ class EditorViewModel (
     private fun onSavedProject() {
         val newProject = project.value?.copy(
             updatedAtMs = System.currentTimeMillis(),
-            grading = settings.value.toGradingSettings()
+            grading = settings.value
         )
 
         // TODO обработай null проекта

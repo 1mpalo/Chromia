@@ -42,12 +42,12 @@ import com.impalo.core.ui.theme.InterFontFamily
 import com.impalo.core.ui.theme.Neutral100
 import com.impalo.features.editor.model.Category
 import com.impalo.features.editor.model.ControlSpec
-import com.impalo.features.editor.model.SettingsState
 import com.impalo.features.editor.model.Tool
 import com.impalo.features.projects.loadProjectThumbnail
 import com.impalo.media.BuiltInLut
 import com.impalo.media.CurveChannel
 import com.impalo.media.CurvePoint
+import com.impalo.media.GradingSettings
 
 // TODO: совсем плохая логика с tools, может сделать отдельные элементы вместо одного на все случаи
 // TODO: так же подумать над ControlSpec
@@ -56,7 +56,7 @@ fun ToolsList(
     category: Category,
     onSliderValueChange: (tool: Tool, newValue: Float) -> Unit,
     onCurvePointMoved: (channel: CurveChannel, index: Int, value: CurvePoint) -> Unit,
-    settings: SettingsState,
+    settings: GradingSettings,
     onDragEnd: () -> Unit,
     onCurveDragEnd: () -> Unit,
     onLutSelected: (lutId: String?) -> Unit,
@@ -248,3 +248,18 @@ private fun toolsFor(selectedCategory: Category): List<Tool> =
     }
 
 // TODO: МЕГАКОСТЫЛЬНЫЙ файл
+
+private fun GradingSettings.valueFor(tool: Tool): Float = when (tool) {
+    Tool.EXPOSURE -> exposure
+    Tool.CONTRAST -> contrast
+    Tool.HIGHLIGHTS -> highlights
+    Tool.SHADOWS -> shadows
+    Tool.WHITES -> whites
+    Tool.BLACKS -> blacks
+    Tool.TEMP -> temp
+    Tool.TINT -> tint
+    Tool.SATURATION -> saturation
+    Tool.VIBRANCE -> vibrance
+
+    else -> { 0.0f }
+}
