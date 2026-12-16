@@ -173,21 +173,11 @@ fun EditorScreen(
 
                 EditingPanel(
                     modifier = Modifier.weight(0.34f),
-                    onSliderValueChange = { tool, newValue ->
-                        onEvent(EditorEvents.OnSliderValueChange(tool, newValue))
-                    },
-                    onCurvePointMoved = { channel, index, point ->
-                        onEvent(EditorEvents.OnCurveValueChange(channel, index, point))
-                    },
                     settings = settings,
-                    onDragEnd = { onEvent(EditorEvents.OnSliderValueChangeFinished) },
-                    onCurveDragEnd = { onEvent(EditorEvents.OnCurveValueChangeFinished) },
-                    onLutSelected = { onEvent(EditorEvents.OnLutSelected(it)) },
                     projectId = projectId,
-                    uri = uri
+                    uri = uri,
+                    onEvent = onEvent
                 )
-
-
             }
         }
 

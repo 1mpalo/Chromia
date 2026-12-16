@@ -17,22 +17,15 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.impalo.features.editor.EditorEvents
 import com.impalo.features.editor.model.Category
-import com.impalo.features.editor.model.Tool
-import com.impalo.media.CurveChannel
-import com.impalo.media.CurvePoint
 import com.impalo.media.GradingSettings
 
 @Composable
 fun EditingPanel(
     modifier: Modifier = Modifier,
-    onSliderValueChange: (tool: Tool, newValue: Float) -> Unit,
-    onCurvePointMoved: (channel: CurveChannel, index: Int, value: CurvePoint) -> Unit,
-    onDragEnd: () -> Unit,
-    onCurveDragEnd: () -> Unit,
-    onLutSelected: (lutId: String?) -> Unit,
     settings: GradingSettings,
     projectId: String,
-    uri: Uri
+    uri: Uri,
+    onEvent: (EditorEvents) -> Unit
 ) {
 
     var selectedCategory by remember { mutableStateOf(Category.LIGHT) }
@@ -55,17 +48,30 @@ fun EditingPanel(
 
         Spacer(modifier = Modifier.height(12.dp))
 
-        ToolsList(
-            category = selectedCategory,
-            onSliderValueChange = onSliderValueChange,
-            onCurvePointMoved = onCurvePointMoved,
-            settings = settings,
-            onDragEnd = onDragEnd,
-            onCurveDragEnd = onCurveDragEnd,
-            projectId = projectId,
-            uri = uri,
-            onLutSelected = onLutSelected
-        )
+        when(selectedCategory) {
+            Category.COLOR, Category.LIGHT ->
+                SliderPanel(
+                    category = selectedCategory,
+                    onEvent = onEvent,
+                    settings = settings
+                )
+
+            Category.CURVES ->
+                CurvesPanel(
+                    modifier = Modifier.weight(1f),
+                    settings = settings,
+                    onEvent = onEvent
+                )
+
+
+            Category.LUT -> LutPanel(
+                modifier = Modifier.weight(1f),
+                settings = settings,
+                projectId = projectId,
+                uri = uri,
+                onEvent = onEvent,
+            )
+        }
     }
 }
 
