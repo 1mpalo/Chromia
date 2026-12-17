@@ -1,7 +1,7 @@
 package com.impalo.features.editor.model
 
-import com.impalo.media.BuiltInLut
-import com.impalo.media.CurveChannel
+import com.impalo.media.lut.BuiltInLut
+import com.impalo.media.grading.CurveChannel
 
 enum class Tool(
     val title: String,

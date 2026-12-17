@@ -1,4 +1,4 @@
-package com.impalo.features.editor.model
+package com.impalo.features.editor.export
 
 import android.net.Uri
 

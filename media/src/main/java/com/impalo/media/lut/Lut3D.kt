@@ -1,4 +1,4 @@
-package com.impalo.media
+package com.impalo.media.lut
 
 class Lut3D(
     val size: Int,

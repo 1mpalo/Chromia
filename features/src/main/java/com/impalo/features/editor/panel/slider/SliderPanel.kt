@@ -1,4 +1,4 @@
-package com.impalo.features.editor.controls
+package com.impalo.features.editor.panel.slider
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Spacer
@@ -15,7 +15,7 @@ import com.impalo.features.editor.EditorEvents
 import com.impalo.features.editor.model.Category
 import com.impalo.features.editor.model.ControlSpec
 import com.impalo.features.editor.model.Tool
-import com.impalo.media.GradingSettings
+import com.impalo.media.grading.GradingSettings
 
 @Composable
 fun SliderPanel(

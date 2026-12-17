@@ -1,6 +1,6 @@
 package com.impalo.features.projects
 
-import com.impalo.media.GradingSettings
+import com.impalo.media.grading.GradingSettings
 import kotlinx.serialization.Serializable
 
 @Serializable

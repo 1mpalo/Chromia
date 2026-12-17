@@ -1,4 +1,4 @@
-package com.impalo.media
+package com.impalo.media.lut
 
 object BuiltInLut {
     const val SWAP_RED_AND_BLUE_ID = "builtin:swap-rb"

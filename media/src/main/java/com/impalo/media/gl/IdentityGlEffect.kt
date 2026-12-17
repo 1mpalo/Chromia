@@ -1,4 +1,4 @@
-package com.impalo.media
+package com.impalo.media.gl
 
 // TODO: при дальнейшем улучшении можно строить
 // TODO: совместную тональную кривую или вычислять маски из общего опорного сигнала в шейдере
@@ -19,7 +19,10 @@ import androidx.media3.common.util.UnstableApi
 import androidx.media3.effect.BaseGlShaderProgram
 import androidx.media3.effect.GlEffect
 import androidx.media3.effect.GlShaderProgram
+import com.impalo.media.lut.BuiltInLut
+import com.impalo.media.lut.Lut3D
 import com.impalo.media.color.TemperatureAdaptation
+import com.impalo.media.grading.CurveChannel
 import java.nio.ByteBuffer
 import java.nio.ByteOrder
 

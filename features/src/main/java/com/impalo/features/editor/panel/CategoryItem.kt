@@ -1,4 +1,4 @@
-package com.impalo.features.editor.controls
+package com.impalo.features.editor.panel
 
 import androidx.compose.foundation.clickable
 import androidx.compose.material3.MaterialTheme

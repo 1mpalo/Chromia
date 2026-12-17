@@ -29,7 +29,6 @@ import androidx.media3.ui.compose.state.rememberPlayPauseButtonState
 import androidx.media3.ui.compose.state.rememberProgressStateWithTickInterval
 import com.impalo.core.ui.theme.InterFontFamily
 import com.impalo.features.R
-import com.impalo.features.editor.controls.VideoSeekBar
 import java.util.Locale
 
 @OptIn(UnstableApi::class)

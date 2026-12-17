@@ -1,4 +1,4 @@
-package com.impalo.features.editor.controls
+package com.impalo.features.editor.panel.slider
 
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row

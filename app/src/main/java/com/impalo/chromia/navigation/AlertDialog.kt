@@ -1,6 +1,5 @@
 package com.impalo.chromia.navigation
 
-import android.app.AlertDialog
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
@@ -23,7 +22,6 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.impalo.core.ui.theme.InterFontFamily
-import com.impalo.features.editor.model.ExportState
 
 @Composable
 fun AlertDialog(

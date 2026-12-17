@@ -1,5 +1,6 @@
-package com.impalo.media
+package com.impalo.media.gl
 
+import com.impalo.media.grading.GradingSettings
 import java.util.concurrent.atomic.AtomicReference
 
 class GradingSettingsHolder(

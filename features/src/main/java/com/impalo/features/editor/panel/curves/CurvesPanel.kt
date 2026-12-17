@@ -1,4 +1,4 @@
-package com.impalo.features.editor.controls
+package com.impalo.features.editor.panel.curves
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -27,9 +27,9 @@ import com.impalo.core.ui.theme.CurveRgb
 import com.impalo.core.ui.theme.InterFontFamily
 import com.impalo.core.ui.theme.Neutral100
 import com.impalo.features.editor.EditorEvents
-import com.impalo.media.CurveChannel
-import com.impalo.media.CurvePoint
-import com.impalo.media.GradingSettings
+import com.impalo.media.grading.CurveChannel
+import com.impalo.media.grading.CurvePoint
+import com.impalo.media.grading.GradingSettings
 
 private val curveChannels = listOf(
     CurveChannel.RGB,

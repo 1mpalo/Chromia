@@ -1,4 +1,4 @@
-package com.impalo.features.editor.controls
+package com.impalo.features.editor.panel.lut
 
 import android.graphics.Bitmap
 import androidx.compose.foundation.Image

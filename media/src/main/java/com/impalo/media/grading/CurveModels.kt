@@ -1,4 +1,4 @@
-package com.impalo.media
+package com.impalo.media.grading
 
 import kotlinx.serialization.Serializable
 

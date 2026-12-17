@@ -7,11 +7,9 @@ import androidx.activity.compose.BackHandler
 import androidx.annotation.OptIn
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.size
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.VerticalDivider
 import androidx.compose.runtime.Composable
@@ -21,29 +19,33 @@ import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshotFlow
+import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
+import androidx.media3.common.Player
+import androidx.media3.common.VideoFrameProcessor
 import androidx.media3.common.util.UnstableApi
-import androidx.media3.ui.compose.modifiers.resizeWithContentScale
 import androidx.media3.ui.compose.state.rememberPresentationState
-import com.impalo.features.editor.controls.CompareDivider
+import com.impalo.features.editor.playback.CompareDivider
 import com.impalo.features.editor.playback.ChromiaVideoPlayer
-import com.impalo.features.editor.controls.EditingPanel
-import com.impalo.features.editor.controls.EditorTopBar
-import com.impalo.features.editor.controls.ExportOverlay
-import com.impalo.features.editor.model.ExportState
+import com.impalo.features.editor.panel.EditingPanel
+import com.impalo.features.editor.toolbar.EditorTopBar
+import com.impalo.features.editor.export.ExportOverlay
+import com.impalo.features.editor.export.ExportState
 import com.impalo.features.editor.playback.PlaybackControls
 import com.impalo.features.editor.model.UiEffect
 import com.impalo.features.editor.playback.rememberChromiaPlayer
-import com.impalo.features.editor.playback.toVideoInfoLine
-import com.impalo.features.projects.SavedProject
-import com.impalo.media.GradingSettings
-import com.impalo.media.VideoExporter
+import com.impalo.features.editor.toolbar.toVideoInfoLine
+import com.impalo.media.grading.GradingSettings
+import com.impalo.media.export.VideoExporter
 import com.impalo.media.VideoMetadata
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.flow.conflate
+import kotlinx.coroutines.flow.drop
 
 @OptIn(UnstableApi::class)
 @Composable

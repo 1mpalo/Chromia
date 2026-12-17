@@ -1,4 +1,4 @@
-package com.impalo.features.editor.controls
+package com.impalo.features.editor.export
 
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.animateIntAsState
@@ -40,7 +40,6 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.impalo.core.ui.theme.InterFontFamily
 import com.impalo.core.ui.theme.Neutral850
-import com.impalo.features.editor.model.ExportState
 
 @Composable
 fun ExportOverlay(

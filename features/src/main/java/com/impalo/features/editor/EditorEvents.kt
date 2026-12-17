@@ -2,9 +2,9 @@ package com.impalo.features.editor
 
 import android.net.Uri
 import com.impalo.features.editor.model.Tool
-import com.impalo.media.CurveChannel
-import com.impalo.media.CurvePoint
-import com.impalo.media.VideoExporter
+import com.impalo.media.grading.CurveChannel
+import com.impalo.media.grading.CurvePoint
+import com.impalo.media.export.VideoExporter
 import com.impalo.media.VideoMetadata
 
 sealed interface EditorEvents {

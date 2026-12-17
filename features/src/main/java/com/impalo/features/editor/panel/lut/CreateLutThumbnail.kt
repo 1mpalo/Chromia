@@ -1,7 +1,7 @@
-package com.impalo.features.editor.controls
+package com.impalo.features.editor.panel.lut
 
 import android.graphics.Bitmap
-import com.impalo.media.Lut3D
+import com.impalo.media.lut.Lut3D
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 

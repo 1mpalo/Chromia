@@ -108,7 +108,6 @@ fun ImportScreen(
 
             Spacer(modifier = Modifier.height(16.dp))
 
-            //TODO(add recent projects)
             Text(
                 text = "Recent projects",
                 fontFamily = InterFontFamily,

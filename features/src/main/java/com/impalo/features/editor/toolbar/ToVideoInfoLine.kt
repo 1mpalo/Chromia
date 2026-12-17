@@ -1,9 +1,8 @@
-package com.impalo.features.editor.playback
+package com.impalo.features.editor.toolbar
 
 import android.util.Log
 import androidx.annotation.OptIn
 import androidx.media3.common.C
-import androidx.media3.common.Format
 import androidx.media3.common.MimeTypes
 import androidx.media3.common.util.UnstableApi
 import com.impalo.media.VideoMetadata

@@ -1,4 +1,4 @@
-package com.impalo.features.editor.controls
+package com.impalo.features.editor.panel
 
 import android.net.Uri
 import androidx.compose.foundation.background
@@ -16,8 +16,11 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.impalo.features.editor.EditorEvents
+import com.impalo.features.editor.panel.curves.CurvesPanel
+import com.impalo.features.editor.panel.lut.LutPanel
+import com.impalo.features.editor.panel.slider.SliderPanel
 import com.impalo.features.editor.model.Category
-import com.impalo.media.GradingSettings
+import com.impalo.media.grading.GradingSettings
 
 @Composable
 fun EditingPanel(

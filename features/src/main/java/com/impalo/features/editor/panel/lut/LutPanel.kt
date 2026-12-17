@@ -1,4 +1,4 @@
-package com.impalo.features.editor.controls
+package com.impalo.features.editor.panel.lut
 
 import android.graphics.Bitmap
 import android.net.Uri
@@ -15,16 +15,16 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.produceState
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import com.impalo.features.editor.EditorEvents
 import com.impalo.features.editor.model.Category
 import com.impalo.features.editor.model.ControlSpec
 import com.impalo.features.editor.model.Tool
+import com.impalo.features.editor.panel.slider.SliderRow
 import com.impalo.features.projects.loadProjectThumbnail
-import com.impalo.media.BuiltInLut
-import com.impalo.media.GradingSettings
+import com.impalo.media.lut.BuiltInLut
+import com.impalo.media.grading.GradingSettings
 
 private val lutOptions = Tool.entries
     .filter { it.category == Category.LUT }
